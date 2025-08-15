@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
-import 'dart:math';
+
+import 'secure_storage_demo.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,9 +16,106 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '🔒 Encrypted Password Manager',
+      title: '🔒 Encrypted Database Demo',
       theme: ThemeData(primarySwatch: Colors.deepPurple),
-      home: const EncryptedPasswordManager(),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('🔒 Encrypted Database Demo'),
+        backgroundColor: Colors.deepPurple,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Card(
+              elevation: 4,
+              child: InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const EncryptedPasswordManager(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
+                    children: [
+                      Icon(Icons.password, size: 64, color: Colors.blue),
+                      SizedBox(height: 16),
+                      Text(
+                        'Encrypted Password Manager',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'SQLite sa enkripcijom',
+                        style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Card(
+              elevation: 4,
+              child: InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SecureStorageDemo(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
+                    children: [
+                      Icon(Icons.security, size: 64, color: Colors.deepPurple),
+                      SizedBox(height: 16),
+                      Text(
+                        'Secure Data Storage Demo',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'iOS Keychain + Android Keystore',
+                        style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -131,6 +231,8 @@ class _EncryptedPasswordManagerState extends State<EncryptedPasswordManager> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('🔐 Password Manager'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
         actions: [
           IconButton(icon: const Icon(Icons.add), onPressed: _showAddDialog),
         ],
@@ -164,6 +266,7 @@ class _EncryptedPasswordManagerState extends State<EncryptedPasswordManager> {
         onPressed: _showAddDialog,
         icon: const Icon(Icons.add),
         label: const Text("Add Password"),
+        backgroundColor: Colors.blue,
       ),
     );
   }
